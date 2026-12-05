@@ -21,18 +21,18 @@ export default function BeforeAndAfterImage({
   alt = "Before and after comparison",
   aspectRatio = "1150 / 650", // width / height of the card on desktop, e.g. "16 / 9"
   objectPosition = "center", // e.g. "center top" to keep the face in view
-  // Nudge one photo so the faces line up. x / y are % of the card, scale is a multiplier.
+  // Nudge one photo so the faces line up. x / y are % of the card, scale is a multiplier, rotate is in degrees.
   beforeAdjust = { x: 0, y: 0, scale: 1 },
-  afterAdjust = { x: 0, y: 0, scale: 1 },
+  afterAdjust = { x: 0, y: 0, scale: 1, rotate: 0 },
   calibrate = false, // true = show sliders under the card to find the right numbers
 }) {
   const frameRef = useRef(null);
   const [pos, setPos] = useState(initialPosition);
   const [dragging, setDragging] = useState(false);
-  const [tune, setTune] = useState({ x: 0, y: 0, scale: 1 });
+  const [tune, setTune] = useState({ x: 0, y: 0, scale: 1, rotate: 0, ...afterAdjust });
   const after = calibrate ? tune : afterAdjust;
   const imgStyle = (a) => ({
-    transform: `translate(${a.x}%, ${a.y}%) scale(${a.scale})`,
+    transform: `translate(${a.x}%, ${a.y}%) scale(${a.scale}) rotate(${a.rotate || 0}deg)`,
   });
 
   const update = useCallback((clientX) => {
@@ -57,7 +57,7 @@ export default function BeforeAndAfterImage({
   return (
     <>
     <section
-      className={`ba ${dragging ? "is-dragging" : ""}`}
+      className={`ba ${dragging ? "is-dragging" : ""} ${calibrate ? "is-calibrating" : ""}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -102,6 +102,7 @@ export default function BeforeAndAfterImage({
           ["x", "Move left / right (%)", -15, 15, 0.1],
           ["y", "Move up / down (%)", -15, 15, 0.1],
           ["scale", "Zoom", 0.8, 1.3, 0.005],
+          ["rotate", "Rotate (degrees)", -8, 8, 0.1],
         ].map(([key, label, min, max, step]) => (
           <label key={key}>
             <span>{label}: {Number(tune[key]).toFixed(key === "scale" ? 3 : 1)}</span>
@@ -112,7 +113,7 @@ export default function BeforeAndAfterImage({
           </label>
         ))}
         <code>
-          afterAdjust={"{{ x: " + tune.x.toFixed(1) + ", y: " + tune.y.toFixed(1) + ", scale: " + tune.scale.toFixed(3) + " }}"}
+          afterAdjust={"{{ x: " + tune.x.toFixed(1) + ", y: " + tune.y.toFixed(1) + ", scale: " + tune.scale.toFixed(3) + ", rotate: " + tune.rotate.toFixed(1) + " }}"}
         </code>
       </div>
     )}

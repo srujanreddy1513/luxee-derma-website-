@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { FOOTER_LINKS } from "../data/nav";
 import { SITE } from "../data/site";
 
-// Background image behind the big "LUXEE DERMA" lettering (in /public/images).
-const WORDMARK_BG = "/images/bg-hero.png";
-
 const SOCIAL = [
   { label: "Instagram", short: "IG" },
   { label: "Google", short: "G" },
@@ -154,17 +151,11 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Big wordmark: gold text on a bg-service.png band, fading down with a soft reflection */}
+      {/* Big wordmark: dark text on the footer colour, fading down with a soft reflection */}
       <div
         ref={wordmarkRef}
         className="relative mt-4 overflow-hidden px-4 pb-4 pt-6 lg:px-8 lg:pt-10"
       >
-        {/* Background image on its own layer so its opacity can be lowered without dimming the text */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url('${WORDMARK_BG}')` }}
-        />
         <div
           className={`relative mx-auto max-w-[1280px] select-none transition-all duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             wordmarkShown
